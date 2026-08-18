@@ -492,6 +492,7 @@ export class DocumentParser {
 
 	parseParagraph(node: Element): OpenXmlElement {
 		var result = <WmlParagraph>{ type: DomType.Paragraph, children: [] };
+		result.paraId = xml.attr(node, "paraId");
 
 		for (let el of xml.elements(node)) {
 			switch (el.localName) {
@@ -639,7 +640,7 @@ export class DocumentParser {
 					result.children.push(<WmlText>{
 						type: DomType.Text,
 						text: c.textContent
-					});//.replace(" ", "\u00A0"); // TODO
+					});//.replace(" ", " "); // TODO
 					break;
 
 				case "delText":
